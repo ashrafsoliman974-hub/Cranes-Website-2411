@@ -1,0 +1,6 @@
+{
+  "name": "Egypt Cranes",
+  "description": "The Specialized Contracting Company CRANES — Moving Giants Since 1990. Heavy crane rental, sales, and engineered lift planning across MENA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
