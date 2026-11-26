@@ -308,8 +308,7 @@ export const HomePage: React.FC = () => {
 
       {/* 3. Fleet Categories */}
       <DarkPanel className="mt-12 pb-14">
-        <LightStrip />
-        <div className="relative z-10 pt-14 px-6 sm:px-10 lg:px-14 mb-6 flex items-end justify-between gap-4">
+        <div className="relative z-10 pt-12 pb-6 px-6 sm:px-10 lg:px-14 flex items-end justify-between gap-4">
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--white)]">
             {t('home.fleetSectionTitle')}
           </h2>
@@ -322,8 +321,10 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="relative z-10">
-          <CardCarousel ariaLabel={t('home.fleetSectionTitle')}>
+        <div className="relative pt-6">
+          <LightStrip />
+          <div className="relative z-10">
+            <CardCarousel ariaLabel={t('home.fleetSectionTitle')}>
             {fleetCategories.map((cat, idx) => {
               const catImg = gallery[idx % Math.max(1, gallery.length)];
               const catTitle = resolvePublicText(cat.title, currentLang);
@@ -357,7 +358,8 @@ export const HomePage: React.FC = () => {
                 </Link>
               );
             })}
-          </CardCarousel>
+            </CardCarousel>
+          </div>
         </div>
       </DarkPanel>
 

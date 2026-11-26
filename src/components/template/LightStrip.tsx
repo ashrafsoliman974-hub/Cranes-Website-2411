@@ -13,7 +13,7 @@ export const LightStrip: React.FC<LightStripProps> = ({ className = '' }) => {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute top-14 lg:top-[64px] start-6 lg:start-[100px] end-0 h-[190px] sm:h-[230px] bg-[var(--strip-light)] z-0 ${className}`}
+      className={`pointer-events-none absolute top-0 start-6 lg:start-[100px] end-0 h-[155px] sm:h-[185px] bg-[var(--strip-light)] z-0 ${className}`}
     />
   );
 };

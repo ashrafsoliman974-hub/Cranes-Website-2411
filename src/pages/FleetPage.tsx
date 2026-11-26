@@ -92,9 +92,7 @@ export const FleetPage: React.FC = () => {
         />
 
         <DarkPanel className="min-h-[520px] pb-14">
-          <LightStrip />
-
-          <div className="relative z-10 pt-14 px-6 sm:px-10 lg:px-14 space-y-8">
+          <div className="pt-12 pb-6 px-6 sm:px-10 lg:px-14">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <div className="space-y-1">
                 <h2 className="text-2xl font-bold text-[var(--white)]">
@@ -121,15 +119,19 @@ export const FleetPage: React.FC = () => {
                 <ArrowIcon direction="end" isRtl={isRtl} size={14} />
               </Link>
             </div>
+          </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: MOTION_DURATION.tabCrossfade }}
-              >
+          <div className="relative pt-6">
+            <LightStrip className="h-[180px] sm:h-[220px]" />
+            <div className="relative z-10 px-6 sm:px-10 lg:px-14">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: MOTION_DURATION.tabCrossfade }}
+                >
                 {categoryItems.length > 0 ? (
                   <CardCarousel ariaLabel={currentMetaTitle}>
                     {categoryItems.map((item, idx) => (
@@ -210,8 +212,9 @@ export const FleetPage: React.FC = () => {
                     </Link>
                   </div>
                 )}
-              </motion.div>
-            </AnimatePresence>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </DarkPanel>
       </div>

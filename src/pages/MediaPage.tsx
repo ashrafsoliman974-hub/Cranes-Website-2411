@@ -105,9 +105,7 @@ export const MediaPage: React.FC = () => {
         />
 
         <DarkPanel className="min-h-[520px] pb-12">
-          <LightStrip />
-
-          <div className="relative z-10 pt-16 lg:pt-[100px]">
+          <div className="relative z-10 pt-12 lg:pt-14">
             <AnimatePresence mode="wait">
               {activeTab === 'gallery' ? (
                 <motion.div
@@ -117,7 +115,7 @@ export const MediaPage: React.FC = () => {
                   exit={{ opacity: 0 }}
                   transition={{ duration: MOTION_DURATION.tabCrossfade }}
                 >
-                  <div className="flex flex-wrap items-center gap-5 px-4 lg:ps-[36px] lg:pe-12 mb-6">
+                  <div className="flex flex-wrap items-center gap-5 px-6 sm:px-10 lg:px-14 pb-6">
                     {filterOptions.map((opt) => {
                       const active = galleryFilter === opt.id;
                       return (
@@ -138,7 +136,10 @@ export const MediaPage: React.FC = () => {
                   </div>
 
                   {filteredGallery.length > 0 ? (
-                    <CardCarousel ariaLabel={t('media.tabs.gallery')}>
+                    <div className="relative pt-6">
+                      <LightStrip className="h-[160px] sm:h-[200px]" />
+                      <div className="relative z-10">
+                        <CardCarousel ariaLabel={t('media.tabs.gallery')}>
                       {filteredGallery.map((item, idx) => {
                         const altText =
                           (item.altKey ? t(item.altKey) : '') ||
@@ -172,6 +173,8 @@ export const MediaPage: React.FC = () => {
                         );
                       })}
                     </CardCarousel>
+                      </div>
+                    </div>
                   ) : (
                     <div className="px-4 lg:ps-[36px] py-12">
                       <div className="border border-[var(--line)]/50 bg-[var(--black)]/50 p-6 max-w-md space-y-3">
@@ -197,7 +200,10 @@ export const MediaPage: React.FC = () => {
                   exit={{ opacity: 0 }}
                   transition={{ duration: MOTION_DURATION.tabCrossfade }}
                 >
-                  <CardCarousel ariaLabel={t('media.tabs.articles')}>
+                  <div className="relative pt-6">
+                    <LightStrip className="h-[180px] sm:h-[220px]" />
+                    <div className="relative z-10">
+                      <CardCarousel ariaLabel={t('media.tabs.articles')}>
                     {articles.map((article, idx) => {
                       const thumb = gallery[idx % Math.max(1, gallery.length)];
                       const title = resolvePublicText(article.title, currentLang);
@@ -264,7 +270,9 @@ export const MediaPage: React.FC = () => {
                         </motion.article>
                       );
                     })}
-                  </CardCarousel>
+                      </CardCarousel>
+                    </div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
